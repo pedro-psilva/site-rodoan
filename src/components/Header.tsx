@@ -16,8 +16,7 @@ const Header: React.FC<HeaderProps> = ({ isMenuOpen, setIsMenuOpen }) => {
     { name: 'Início', href: '#hero', icon: 'home' },
     { name: 'Quem Somos', href: '#about', icon: 'info' },
     { name: 'Serviços', href: '#services', icon: 'service' },
-    { name: 'Frota', href: '#fleet', icon: 'truck' },
-    { name: 'Segurança', href: '#security', icon: 'shield' },
+    { name: 'Frota e Segurança', href: '#fleet', icon: 'truck' },
     { name: 'Contato', href: '#contact', icon: 'contact' },
   ];
 
@@ -83,21 +82,21 @@ const Header: React.FC<HeaderProps> = ({ isMenuOpen, setIsMenuOpen }) => {
   return (
     <>
       {/* Top Bar - Informações de Contato */}
-      <div className="hidden lg:block bg-primary-900 text-white py-2 fixed top-0 left-0 right-0 z-50">
+      <div className="hidden lg:block bg-secondary-800 text-white py-2 fixed top-0 left-0 right-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center text-sm">
             <div className="flex items-center space-x-6">
               <div className="flex items-center space-x-2">
-                <Phone className="h-4 w-4 text-accent-400" />
+                <Phone className="h-4 w-4 text-accent-500" />
                 <span>(31) 3388-1177</span>
               </div>
               <div className="flex items-center space-x-2">
-                <Mail className="h-4 w-4 text-accent-400" />
+                <Mail className="h-4 w-4 text-accent-500" />
                 <span>contato@rodoan.com.br</span>
               </div>
             </div>
             <div className="flex items-center space-x-2">
-              <Shield className="h-4 w-4 text-accent-400" />
+              <Shield className="h-4 w-4 text-accent-500" />
               <span>Transporte Seguro 24/7</span>
             </div>
           </div>
@@ -106,25 +105,25 @@ const Header: React.FC<HeaderProps> = ({ isMenuOpen, setIsMenuOpen }) => {
 
       {/* Main Header */}
       <header 
-        className={`fixed top-8 left-0 right-0 z-40 transition-all duration-500 ease-out ${
+        className={`fixed top-0 lg:top-8 left-0 right-0 z-40 transition-all duration-500 ease-out ${
           isScrolled 
-            ? 'bg-white/95 backdrop-blur-md shadow-corporate border-b border-neutral-200/50' 
+            ? 'bg-white/95 backdrop-blur-md shadow-corporate border-b border-secondary-200/50' 
             : 'bg-white/90 backdrop-blur-sm shadow-lg'
         } ${
           isVisible ? 'translate-y-0' : '-translate-y-full'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-20">
+          <div className="flex justify-between items-center h-16 sm:h-20">
             
             {/* Logo Section */}
-            <div className="flex items-center space-x-4">
+            <div className="flex items-center space-x-2 sm:space-x-4">
               <div className="relative group">
-                <div className="absolute -inset-2 bg-gradient-to-r from-primary-600 to-accent-500 rounded-lg blur opacity-25 group-hover:opacity-40 transition duration-1000 group-hover:duration-200"></div>
+                <div className="absolute -inset-1 sm:-inset-2 bg-secondary-200 rounded-lg blur opacity-25 group-hover:opacity-40 transition duration-1000 group-hover:duration-200"></div>
                 <img 
                   src="/images/logo-rodoan.jpg" 
                   alt="Rodoan Transporte - Líder em Logística" 
-                  className="relative h-14 w-auto rounded-lg shadow-lg hover:shadow-xl transition-all duration-300"
+                  className="relative h-10 w-auto sm:h-14 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300"
                 />
               </div>
             </div>
@@ -141,12 +140,12 @@ const Header: React.FC<HeaderProps> = ({ isMenuOpen, setIsMenuOpen }) => {
                   }}
                   className={`relative px-4 py-2 rounded-lg font-medium transition-all duration-200 group ${
                     activeSection === item.href.replace('#', '')
-                      ? 'text-primary-700 bg-primary-50'
-                      : 'text-secondary-600 hover:text-primary-600 hover:bg-primary-50/50'
+                      ? 'text-primary-600 bg-secondary-100'
+                      : 'text-secondary-600 hover:text-primary-600 hover:bg-secondary-100/50'
                   }`}
                 >
                   {item.name}
-                  <span className={`absolute bottom-0 left-0 w-full h-0.5 bg-gradient-to-r from-primary-500 to-accent-500 transform origin-left transition-transform duration-200 ${
+                  <span className={`absolute bottom-0 left-0 w-full h-0.5 bg-accent-500 transform origin-left transition-transform duration-200 ${
                     activeSection === item.href.replace('#', '') 
                       ? 'scale-x-100' 
                       : 'scale-x-0 group-hover:scale-x-100'
@@ -161,17 +160,17 @@ const Header: React.FC<HeaderProps> = ({ isMenuOpen, setIsMenuOpen }) => {
                     const message = encodeURIComponent('🚛 Olá! Gostaria de solicitar uma cotação grátis de transporte. Preciso de informações sobre:\n\n• Origem:\n• Destino:\n• Tipo de carga:\n• Peso/Volume:\n• Prazo:\n\nAguardo retorno!');
                     window.open(`https://wa.me/5511965683093?text=${message}`, '_blank');
                   }}
-                  className="btn btn-primary group"
+                  className="btn btn-accent group text-sm sm:text-base px-4 sm:px-6 py-2 sm:py-3"
                 >
                   <span>Cotação Grátis</span>
-                  <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform duration-200" />
+                  <ArrowRight className="ml-2 h-3 w-3 sm:h-4 sm:w-4 group-hover:translate-x-1 transition-transform duration-200" />
                 </button>
               </div>
             </nav>
 
             {/* Mobile menu button */}
             <button
-              className="lg:hidden relative p-2 rounded-lg text-secondary-600 hover:text-primary-600 hover:bg-primary-50 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500"
+              className="lg:hidden relative p-2 rounded-lg text-secondary-600 hover:text-primary-600 hover:bg-secondary-100 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               aria-label={isMenuOpen ? 'Fechar menu' : 'Abrir menu'}
               aria-expanded={isMenuOpen}
@@ -194,7 +193,7 @@ const Header: React.FC<HeaderProps> = ({ isMenuOpen, setIsMenuOpen }) => {
           <div className={`lg:hidden overflow-hidden transition-all duration-300 ${
             isMenuOpen ? 'max-h-screen opacity-100' : 'max-h-0 opacity-0'
           }`}>
-            <div className="py-4 space-y-2 border-t border-neutral-200">
+            <div className="py-4 space-y-2 border-t border-secondary-200">
               {menuItems.map((item, index) => (
                 <a
                   key={item.name}
@@ -205,8 +204,8 @@ const Header: React.FC<HeaderProps> = ({ isMenuOpen, setIsMenuOpen }) => {
                   }}
                   className={`block px-4 py-3 rounded-lg font-medium transition-all duration-200 transform ${
                     activeSection === item.href.replace('#', '')
-                      ? 'text-primary-700 bg-primary-50 translate-x-2'
-                      : 'text-secondary-600 hover:text-primary-600 hover:bg-primary-50/50 hover:translate-x-2'
+                      ? 'text-primary-600 bg-secondary-100 translate-x-2'
+                      : 'text-secondary-600 hover:text-primary-600 hover:bg-secondary-100/50 hover:translate-x-2'
                   }`}
                   style={{ 
                     animationDelay: `${index * 50}ms`,
@@ -214,7 +213,7 @@ const Header: React.FC<HeaderProps> = ({ isMenuOpen, setIsMenuOpen }) => {
                   }}
                 >
                   <div className="flex items-center space-x-3">
-                    <span>{item.name}</span>
+                    <span className="text-sm sm:text-base">{item.name}</span>
                     {activeSection === item.href.replace('#', '') && (
                       <div className="w-2 h-2 bg-accent-500 rounded-full animate-pulse"></div>
                     )}
@@ -223,13 +222,13 @@ const Header: React.FC<HeaderProps> = ({ isMenuOpen, setIsMenuOpen }) => {
               ))}
               
               {/* Mobile CTA */}
-              <div className="pt-4 border-t border-neutral-200 mx-4">
+              <div className="pt-4 border-t border-secondary-200 mx-4">
                 <button 
                   onClick={() => {
                     const message = encodeURIComponent('🚛 Olá! Gostaria de solicitar uma cotação grátis de transporte. Preciso de informações sobre:\n\n• Origem:\n• Destino:\n• Tipo de carga:\n• Peso/Volume:\n• Prazo:\n\nAguardo retorno!');
                     window.open(`https://wa.me/5511965683093?text=${message}`, '_blank');
                   }}
-                  className="w-full btn btn-primary"
+                  className="w-full btn btn-accent text-sm sm:text-base px-4 sm:px-6 py-3"
                 >
                   <span>Solicitar Cotação Grátis</span>
                   <ArrowRight className="ml-2 h-4 w-4" />
@@ -238,12 +237,12 @@ const Header: React.FC<HeaderProps> = ({ isMenuOpen, setIsMenuOpen }) => {
 
               {/* Mobile Contact Info */}
               <div className="pt-4 mx-4 space-y-3">
-                <div className="flex items-center space-x-3 text-sm text-secondary-500">
-                  <Phone className="h-4 w-4 text-primary-500" />
+                <div className="flex items-center space-x-3 text-xs sm:text-sm text-secondary-500">
+                  <Phone className="h-3 w-3 sm:h-4 sm:w-4 text-primary-600" />
                   <span>(31) 3388-1177</span>
                 </div>
-                <div className="flex items-center space-x-3 text-sm text-secondary-500">
-                  <Mail className="h-4 w-4 text-primary-500" />
+                <div className="flex items-center space-x-3 text-xs sm:text-sm text-secondary-500">
+                  <Mail className="h-3 w-3 sm:h-4 sm:w-4 text-primary-600" />
                   <span>contato@rodoan.com.br</span>
                 </div>
               </div>

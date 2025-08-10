@@ -5,6 +5,9 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   plugins: [react()],
   
+  // Base URL para GitHub Pages
+  base: '/',
+  
   // Configurações de performance
   optimizeDeps: {
     include: ['react', 'react-dom'],

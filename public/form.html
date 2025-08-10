@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário de Contato - Rodoan</title>
+</head>
+<body>
+    <!-- Netlify Forms - Este formulário é usado para detecção automática -->
+    <form name="contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="contact" />
+        <div class="hidden">
+            <input name="bot-field" />
+        </div>
+        
+        <div>
+            <label for="name">Nome Completo *</label>
+            <input type="text" id="name" name="name" required />
+        </div>
+        
+        <div>
+            <label for="email">E-mail *</label>
+            <input type="email" id="email" name="email" required />
+        </div>
+        
+                       <div>
+                   <label for="phone">Telefone *</label>
+                   <input type="tel" id="phone" name="phone" required placeholder="(11) 99999-9999" />
+               </div>
+        
+        <div>
+            <label for="company">Empresa</label>
+            <input type="text" id="company" name="company" />
+        </div>
+        
+                       <div>
+                   <label for="service">Serviço de Interesse</label>
+                   <select id="service" name="service">
+                       <option value="">Selecione um serviço</option>
+                       <option value="Transporte de Cargas">Transporte de Cargas</option>
+                       <option value="Logística Integrada">Logística Integrada</option>
+                       <option value="Entrega Expressa">Entrega Expressa</option>
+                       <option value="Transporte Seguro">Transporte Seguro</option>
+                       <option value="Motoristas Qualificados">Motoristas Qualificados</option>
+                       <option value="Manutenção Preventiva">Manutenção Preventiva</option>
+                   </select>
+               </div>
+
+               <!-- Campos específicos para logística e transportes -->
+               <div>
+                   <label for="cargoType">Tipo de Carga *</label>
+                   <select id="cargoType" name="cargoType" required>
+                       <option value="">Selecione o tipo de carga</option>
+                       <option value="Carga Seca">Carga Seca</option>
+                       <option value="Carga Refrigerada">Carga Refrigerada</option>
+                       <option value="Carga Perigosa">Carga Perigosa</option>
+                       <option value="Carga Frágil">Carga Frágil</option>
+                       <option value="Carga Sob Medida">Carga Sob Medida</option>
+                       <option value="Carga Paletizada">Carga Paletizada</option>
+                       <option value="Carga a Granel">Carga a Granel</option>
+                       <option value="Outro">Outro</option>
+                   </select>
+               </div>
+
+               <div>
+                   <label for="weightVolume">Peso/Volume Aproximado *</label>
+                   <input type="text" id="weightVolume" name="weightVolume" required placeholder="Ex: 5 toneladas, 100m³, 50 paletes" />
+               </div>
+
+               <div>
+                   <label for="origin">Origem *</label>
+                   <input type="text" id="origin" name="origin" required placeholder="Cidade, Estado" />
+               </div>
+
+               <div>
+                   <label for="destination">Destino *</label>
+                   <input type="text" id="destination" name="destination" required placeholder="Cidade, Estado" />
+               </div>
+
+
+
+               <div>
+                   <label for="message">Mensagem *</label>
+                   <textarea id="message" name="message" rows="4" required></textarea>
+               </div>
+        
+        <button type="submit">Enviar Mensagem</button>
+    </form>
+</body>
+</html> 

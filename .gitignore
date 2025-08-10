@@ -59,9 +59,11 @@ jspm_packages/
 # dotenv environment variables file
 .env
 
-# Vercel
-.vercel
+
 
 # Temporary files
 *.tmp
 *.temp
+
+# Local Netlify folder
+.netlify

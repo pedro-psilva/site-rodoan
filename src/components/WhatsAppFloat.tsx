@@ -1,25 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { MessageCircle, X, Clock, CheckCircle, Users } from 'lucide-react';
+import { MessageCircle, X, Phone, Mail, MapPin, Clock, Star, CheckCircle, Truck, Shield, Award, ArrowRight } from 'lucide-react';
 
 const WhatsAppFloat: React.FC = () => {
-  const [isExpanded, setIsExpanded] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
-  const [currentTime, setCurrentTime] = useState(new Date());
 
-  const phoneNumber = '5511965683093'; // WhatsApp number for Rodoan
-  const businessHours = { start: 7, end: 18 }; // 7h às 18h
-
-  // Atualizar horário
   useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentTime(new Date());
-    }, 60000); // Atualiza a cada minuto
-
-    return () => clearInterval(timer);
-  }, []);
-
-  // Mostrar botão após 3 segundos
-  useEffect(() => {
+    // Mostrar o botão após 3 segundos
     const timer = setTimeout(() => {
       setIsVisible(true);
     }, 3000);
@@ -27,184 +14,240 @@ const WhatsAppFloat: React.FC = () => {
     return () => clearTimeout(timer);
   }, []);
 
-  const isBusinessHours = () => {
-    const hour = currentTime.getHours();
-    const day = currentTime.getDay(); // 0 = Domingo, 6 = Sábado
-    
-    // Segunda a Sexta: 7h às 18h
-    if (day >= 1 && day <= 5) {
-      return hour >= businessHours.start && hour < businessHours.end;
-    }
-    // Sábado: 8h às 12h
-    if (day === 6) {
-      return hour >= 8 && hour < 12;
-    }
-    // Domingo: fechado (mas emergências 24h)
-    return false;
+  const handleWhatsAppClick = () => {
+    const message = encodeURIComponent('🚛 Olá! Gostaria de solicitar uma proposta personalizada de transporte.\n\nPreciso de informações sobre:\n\n• Origem:\n• Destino:\n• Tipo de carga:\n• Peso/Volume:\n• Prazo:\n\nAguardo retorno!');
+    window.open(`https://wa.me/5511965683093?text=${message}`, '_blank');
   };
 
-  const getStatusText = () => {
-    if (isBusinessHours()) {
-      return 'Online agora';
+  const contactInfo = [
+    {
+      icon: Phone,
+      title: 'Telefone',
+      value: '(11) 96568-3093',
+      subtitle: 'WhatsApp disponível',
+      action: () => window.open('https://wa.me/5511965683093', '_blank'),
+      highlight: true
+    },
+    {
+      icon: Mail,
+      title: 'E-mail',
+      value: 'contato@rodoan.com.br',
+      subtitle: 'Resposta em até 2h',
+      action: () => window.open('mailto:contato@rodoan.com.br', '_blank'),
+      highlight: false
+    },
+    {
+      icon: MapPin,
+      title: 'Endereço',
+      value: 'São Paulo, SP',
+      subtitle: 'Cobertura nacional',
+      action: () => {},
+      highlight: false
+    },
+    {
+      icon: Clock,
+      title: 'Horário',
+      value: '24h / 7 dias',
+      subtitle: 'Atendimento contínuo',
+      action: () => {},
+      highlight: true
     }
-    return 'Fora do horário';
-  };
+  ];
 
-  const getStatusColor = () => {
-    if (isBusinessHours()) {
-      return 'bg-green-500';
-    }
-    return 'bg-yellow-500';
-  };
-
-  const openWhatsApp = (messageType: 'quote' | 'support' | 'emergency') => {
-    let message = '';
-    
-    switch (messageType) {
-      case 'quote':
-        message = '🚛 Olá! Gostaria de solicitar uma cotação de transporte. Preciso de informações sobre:\n\n• Origem:\n• Destino:\n• Tipo de carga:\n• Peso/Volume:\n• Prazo:\n\nAguardo retorno!';
-        break;
-      case 'support':
-        message = '👋 Olá! Preciso de suporte técnico ou informações sobre minha carga em andamento.';
-        break;
-      case 'emergency':
-        message = '🆘 EMERGÊNCIA - Preciso de suporte urgente relacionado ao transporte.';
-        break;
-    }
-
-    const encodedMessage = encodeURIComponent(message);
-    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
-    window.open(whatsappUrl, '_blank');
-    setIsExpanded(false);
-  };
+  const stats = [
+    { number: '15+', label: 'Anos de Experiência', icon: Award },
+    { number: '99.8%', label: 'Taxa de Entrega', icon: CheckCircle },
+    { number: '50+', label: 'Veículos na Frota', icon: Truck },
+    { number: '24/7', label: 'Monitoramento', icon: Shield }
+  ];
 
   if (!isVisible) return null;
 
   return (
-    <div className="fixed bottom-6 right-6 z-50">
-      {/* Widget Expandido */}
-      {isExpanded && (
-        <div className="mb-4 bg-white rounded-2xl shadow-2xl border border-neutral-200 p-6 w-80 animate-scale-in">
-          {/* Header */}
-          <div className="flex items-center justify-between mb-4">
-            <div className="flex items-center space-x-3">
-              <div className="relative">
-                <img 
-                  src="/images/logo-rodoan.jpg" 
-                  alt="Rodoan" 
-                  className="h-10 w-10 rounded-full object-cover"
-                />
-                <div className={`absolute -bottom-1 -right-1 w-4 h-4 ${getStatusColor()} rounded-full border-2 border-white`}></div>
+    <>
+      {/* WhatsApp Float Button - Responsivo */}
+      <div className="fixed bottom-4 sm:bottom-6 md:bottom-8 right-4 sm:right-6 md:right-8 z-50">
+        <button
+          onClick={() => setIsOpen(!isOpen)}
+          className="group bg-green-500 hover:bg-green-600 w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-110 flex items-center justify-center"
+        >
+          <MessageCircle className="h-6 w-6 sm:h-7 sm:w-7 md:h-8 md:w-8 text-white" />
+          
+          {/* Pulse Animation */}
+          <div className="absolute inset-0 bg-green-500 rounded-full animate-ping opacity-75"></div>
+        </button>
+      </div>
+
+      {/* WhatsApp Chat Modal - Responsivo */}
+      {isOpen && (
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-end justify-end p-2 sm:p-4 md:p-6">
+          <div className="bg-white rounded-lg sm:rounded-xl md:rounded-2xl lg:rounded-3xl max-w-xs sm:max-w-md md:max-w-lg lg:max-w-xl w-full max-h-[90vh] overflow-y-auto animate-scale-in shadow-2xl">
+            
+            {/* Header */}
+            <div className="bg-green-500 text-white p-3 sm:p-4 md:p-6 rounded-t-lg sm:rounded-t-xl md:rounded-t-2xl lg:rounded-t-3xl">
+              <div className="flex items-center justify-between mb-2 sm:mb-3 md:mb-4">
+                <div className="flex items-center space-x-2 sm:space-x-3 md:space-x-4">
+                  <div className="bg-white/20 w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center">
+                    <MessageCircle className="h-4 w-4 sm:h-5 sm:w-5 md:h-6 md:w-6 text-white" />
+                  </div>
+                  <div>
+                    <h3 className="text-sm sm:text-base md:text-lg font-bold">Rodoan Transportes</h3>
+                    <p className="text-green-100 text-xs sm:text-sm md:text-base">Online • Resposta em 5 min</p>
+                  </div>
+                </div>
+                <button
+                  onClick={() => setIsOpen(false)}
+                  className="p-1.5 sm:p-2 hover:bg-white/20 rounded-lg sm:rounded-xl transition-colors duration-200"
+                >
+                  <X className="h-4 w-4 sm:h-5 sm:w-5 md:h-6 md:w-6" />
+                </button>
               </div>
-              <div>
-                <h3 className="font-bold text-secondary-800">Rodoan Transporte</h3>
-                <p className="text-sm text-secondary-500 flex items-center">
-                  <div className={`w-2 h-2 ${getStatusColor()} rounded-full mr-2 animate-pulse`}></div>
-                  {getStatusText()}
+            </div>
+
+            {/* Content */}
+            <div className="p-3 sm:p-4 md:p-6 lg:p-8">
+              
+              {/* Welcome Message */}
+              <div className="bg-green-50 rounded-lg sm:rounded-xl md:rounded-2xl p-3 sm:p-4 md:p-6 mb-4 sm:mb-6 md:mb-8 border border-green-200">
+                <div className="flex items-start space-x-2 sm:space-x-3 md:space-x-4">
+                  <div className="bg-green-100 w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center flex-shrink-0">
+                    <Truck className="h-4 w-4 sm:h-5 sm:w-5 md:h-6 md:w-6 text-green-600" />
+                  </div>
+                  <div className="flex-1">
+                    <h4 className="text-sm sm:text-base md:text-lg font-bold text-green-800 mb-1 sm:mb-2">
+                      🚛 Olá! Bem-vindo à Rodoan
+                    </h4>
+                    <p className="text-green-700 text-xs sm:text-sm md:text-base mb-2 sm:mb-3 md:mb-4">
+                      Somos especialistas em transporte e logística. Como posso ajudá-lo hoje?
+                    </p>
+                    <div className="flex items-center space-x-1 sm:space-x-2">
+                      {[...Array(5)].map((_, i) => (
+                        <Star key={i} className="h-3 w-3 sm:h-4 sm:w-4 text-yellow-400 fill-current" />
+                      ))}
+                      <span className="text-green-700 text-xs sm:text-sm font-medium ml-1 sm:ml-2">
+                        4.9 (127 avaliações)
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Quick Actions */}
+              <div className="mb-4 sm:mb-6 md:mb-8">
+                <h4 className="text-sm sm:text-base md:text-lg font-bold text-secondary-800 mb-3 sm:mb-4 md:mb-6">
+                  Ações Rápidas
+                </h4>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 md:gap-4">
+                  <button
+                    onClick={handleWhatsAppClick}
+                    className="bg-green-500 hover:bg-green-600 text-white p-2 sm:p-3 md:p-4 rounded-lg sm:rounded-xl md:rounded-2xl text-xs sm:text-sm md:text-base font-medium transition-colors duration-200 flex items-center justify-center space-x-1 sm:space-x-2"
+                  >
+                    <MessageCircle className="h-3 w-3 sm:h-4 sm:w-4 md:h-5 md:w-5" />
+                    <span>Solicitar Cotação</span>
+                  </button>
+                  
+                  <button
+                    onClick={() => window.open('tel:+5511965683093', '_blank')}
+                    className="bg-secondary-100 hover:bg-secondary-200 text-secondary-700 p-2 sm:p-3 md:p-4 rounded-lg sm:rounded-xl md:rounded-2xl text-xs sm:text-sm md:text-base font-medium transition-colors duration-200 flex items-center justify-center space-x-1 sm:space-x-2"
+                  >
+                    <Phone className="h-3 w-3 sm:h-4 sm:w-4 md:h-5 md:w-5" />
+                    <span>Ligar Agora</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Contact Info */}
+              <div className="mb-4 sm:mb-6 md:mb-8">
+                <h4 className="text-sm sm:text-base md:text-lg font-bold text-secondary-800 mb-3 sm:mb-4 md:mb-6">
+                  Informações de Contato
+                </h4>
+                <div className="space-y-2 sm:space-y-3 md:space-y-4">
+                  {contactInfo.map((info, index) => (
+                    <div
+                      key={index}
+                      onClick={info.action}
+                      className={`group p-2 sm:p-3 md:p-4 rounded-lg sm:rounded-xl md:rounded-2xl cursor-pointer transition-all duration-200 hover:scale-105 ${
+                        info.highlight ? 'bg-accent-50 border border-accent-200' : 'bg-secondary-50 border border-secondary-200'
+                      }`}
+                    >
+                      <div className="flex items-center space-x-2 sm:space-x-3 md:space-x-4">
+                        <div className={`w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-lg sm:rounded-xl md:rounded-2xl flex items-center justify-center ${
+                          info.highlight ? 'bg-accent-100' : 'bg-secondary-100'
+                        }`}>
+                          <info.icon className={`h-4 w-4 sm:h-5 sm:w-5 md:h-6 md:w-6 ${
+                            info.highlight ? 'text-accent-600' : 'text-secondary-700'
+                          }`} />
+                        </div>
+                        <div className="flex-1">
+                          <h5 className={`font-bold text-xs sm:text-sm md:text-base ${
+                            info.highlight ? 'text-accent-700' : 'text-secondary-800'
+                          }`}>
+                            {info.title}
+                          </h5>
+                          <div className={`text-sm sm:text-base md:text-lg font-bold ${
+                            info.highlight ? 'text-accent-600' : 'text-secondary-700'
+                          }`}>
+                            {info.value}
+                          </div>
+                          <div className="text-secondary-600 text-xs sm:text-xs md:text-sm">
+                            {info.subtitle}
+                          </div>
+                        </div>
+                        {info.highlight && (
+                          <ArrowRight className="h-3 w-3 sm:h-4 sm:w-4 md:h-5 md:w-5 text-accent-500 group-hover:translate-x-1 transition-transform duration-200" />
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Stats */}
+              <div className="mb-4 sm:mb-6 md:mb-8">
+                <h4 className="text-sm sm:text-base md:text-lg font-bold text-secondary-800 mb-3 sm:mb-4 md:mb-6">
+                  Nossa Empresa em Números
+                </h4>
+                <div className="grid grid-cols-2 gap-2 sm:gap-3 md:gap-4">
+                  {stats.map((stat, index) => (
+                    <div
+                      key={index}
+                      className="bg-secondary-50 p-2 sm:p-3 md:p-4 rounded-lg sm:rounded-xl md:rounded-2xl text-center border border-secondary-200"
+                    >
+                      <div className="bg-white w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-lg sm:rounded-xl md:rounded-2xl flex items-center justify-center mx-auto mb-1 sm:mb-2">
+                        <stat.icon className="h-4 w-4 sm:h-5 sm:w-5 md:h-6 md:w-6 text-secondary-700" />
+                      </div>
+                      <div className="text-lg sm:text-xl md:text-2xl font-bold text-secondary-800 mb-0.5 sm:mb-1">
+                        {stat.number}
+                      </div>
+                      <div className="text-secondary-600 text-xs sm:text-xs md:text-sm font-medium">
+                        {stat.label}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Main CTA */}
+              <button
+                onClick={handleWhatsAppClick}
+                className="w-full bg-green-500 hover:bg-green-600 text-white p-3 sm:p-4 md:p-5 rounded-lg sm:rounded-xl md:rounded-2xl text-sm sm:text-base md:text-lg font-bold transition-colors duration-200 flex items-center justify-center space-x-2 sm:space-x-3"
+              >
+                <MessageCircle className="h-4 w-4 sm:h-5 sm:w-5 md:h-6 md:w-6" />
+                <span>Iniciar Conversa no WhatsApp</span>
+                <ArrowRight className="h-4 w-4 sm:h-5 sm:w-5 md:h-6 md:w-6" />
+              </button>
+
+              {/* Footer */}
+              <div className="mt-3 sm:mt-4 md:mt-6 pt-2 sm:pt-3 md:pt-4 border-t border-secondary-200 text-center">
+                <p className="text-secondary-500 text-xs sm:text-xs md:text-sm">
+                  Resposta garantida em até 5 minutos
                 </p>
               </div>
             </div>
-            <button
-              onClick={() => setIsExpanded(false)}
-              className="p-1 hover:bg-neutral-100 rounded-full transition-colors duration-200"
-            >
-              <X className="h-4 w-4 text-secondary-500" />
-            </button>
-          </div>
-
-          {/* Horário de Atendimento */}
-          <div className="bg-primary-50 rounded-lg p-3 mb-4">
-            <div className="flex items-center space-x-2 mb-2">
-              <Clock className="h-4 w-4 text-primary-600" />
-              <span className="text-sm font-medium text-primary-800">Horários de Atendimento</span>
-            </div>
-            <div className="text-xs text-primary-700 space-y-1">
-              <p>Segunda a Sexta: 7h às 18h</p>
-              <p>Sábado: 8h às 12h</p>
-              <p className="font-medium">Emergências: 24h por dia</p>
-            </div>
-          </div>
-
-          {/* Opções de Contato */}
-          <div className="space-y-3">
-            <button
-              onClick={() => openWhatsApp('quote')}
-              className="w-full flex items-center space-x-3 p-3 bg-accent-500 hover:bg-accent-600 text-white rounded-lg transition-colors duration-200 group"
-            >
-              <MessageCircle className="h-5 w-5" />
-              <div className="text-left">
-                <div className="font-medium">Solicitar Cotação</div>
-                <div className="text-xs opacity-90">Obtenha seu orçamento grátis</div>
-              </div>
-            </button>
-
-            <button
-              onClick={() => openWhatsApp('support')}
-              className="w-full flex items-center space-x-3 p-3 bg-white hover:bg-primary-50 text-primary-700 border border-primary-200 rounded-lg transition-colors duration-200"
-            >
-              <Users className="h-5 w-5" />
-              <div className="text-left">
-                <div className="font-medium">Suporte Técnico</div>
-                <div className="text-xs text-secondary-500">Acompanhe sua carga</div>
-              </div>
-            </button>
-
-            {!isBusinessHours() && (
-              <button
-                onClick={() => openWhatsApp('emergency')}
-                className="w-full flex items-center space-x-3 p-3 bg-red-500 hover:bg-red-600 text-white rounded-lg transition-colors duration-200"
-              >
-                <div className="h-5 w-5 bg-white rounded-full flex items-center justify-center">
-                  <span className="text-red-500 font-bold text-xs">!</span>
-                </div>
-                <div className="text-left">
-                  <div className="font-medium">Emergência 24h</div>
-                  <div className="text-xs opacity-90">Suporte urgente</div>
-                </div>
-              </button>
-            )}
-          </div>
-
-          {/* Footer */}
-          <div className="mt-4 pt-3 border-t border-neutral-200 text-center">
-            <p className="text-xs text-secondary-500">
-              Resposta média em 5 minutos
-            </p>
           </div>
         </div>
       )}
-
-      {/* Botão Principal */}
-      <div className="relative">
-        <button
-          onClick={() => setIsExpanded(!isExpanded)}
-          className={`group relative bg-gradient-to-r from-[#25D366] to-[#22c55e] hover:from-[#22c55e] hover:to-[#16a34a] text-white p-4 rounded-full shadow-2xl transition-all duration-300 transform hover:scale-110 ${
-            isExpanded ? 'rotate-180' : 'animate-bounce-slow'
-          }`}
-          aria-label="Abrir chat do WhatsApp"
-        >
-          <MessageCircle className="h-8 w-8" />
-          
-          {/* Indicador de Status */}
-          <div className={`absolute -top-1 -right-1 w-4 h-4 ${getStatusColor()} rounded-full border-2 border-white`}>
-            <div className={`w-full h-full ${getStatusColor()} rounded-full animate-ping`}></div>
-          </div>
-
-          {/* Tooltip */}
-          {!isExpanded && (
-            <div className="absolute right-full mr-3 top-1/2 transform -translate-y-1/2 bg-secondary-800 text-white px-3 py-2 rounded-lg text-sm whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
-              {isBusinessHours() ? 'Estamos online!' : 'Emergências 24h'}
-              <div className="absolute top-1/2 left-full transform -translate-y-1/2 border-l-4 border-l-secondary-800 border-t-4 border-t-transparent border-b-4 border-b-transparent"></div>
-            </div>
-          )}
-        </button>
-
-        {/* Pulse Ring */}
-        {!isExpanded && (
-          <div className="absolute inset-0 rounded-full border-4 border-accent-400 animate-ping opacity-30"></div>
-        )}
-      </div>
-    </div>
+    </>
   );
 };
 
