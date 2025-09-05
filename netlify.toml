@@ -2,16 +2,21 @@
   publish = "dist"
   command = "npm run build"
 
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
-
 # Configuração do Netlify Forms
 [build.environment]
   NODE_VERSION = "18"
 
-# Headers de segurança para todo o site
+# Configuração dos formulários
+[[forms]]
+  name = "contact"
+  [forms.notifications]
+    email = "frota@rodoan.com.br"
+    subject = "Nova mensagem do site Rodoan"
+    from_name = "Site Rodoan"
+
+# Headers de segurança configurados via arquivo _headers
+# Configuração adicional via netlify.toml para garantir funcionamento
+
 [[headers]]
   for = "/*"
   [headers.values]
@@ -19,4 +24,6 @@
     X-XSS-Protection = "1; mode=block"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self';" 
+    Permissions-Policy = "geolocation=(), microphone=(), camera=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://wa.me https://www.instagram.com https://linkedin.com; connect-src 'self' https://wa.me https://www.instagram.com https://linkedin.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'" 

@@ -92,7 +92,7 @@ O formulário de contato está configurado para funcionar com **Netlify Forms**.
 ### 🚛 **Frota e Tecnologia**
 - Galeria de veículos
 - Especificações técnicas
-- Marcas premium (Scania, Volvo, Mercedes)
+- Tipos de equipamentos (Carreta LS, Carreta Vanderleia, Carreta 4 Eixos, Rodo Trem, Carreta Prancha, Veículos de Menor Porte)
 - Rastreamento 24h
 
 ### 🛠️ **Serviços**
@@ -208,12 +208,12 @@ npm run preview
 ## 📞 Contato
 
 ### Rodoan Transporte
-- **WhatsApp**: +55 11 96568-3093
+- **WhatsApp**: +55 31 98213-0975
 - **Email**: contato@rodoan.com.br
 - **Telefone**: (31) 3388-1177
 
 ### Desenvolvedor
-- **WhatsApp**: +55 11 96568-3093
+- **WhatsApp**: +55 31 98213-0975
 - **Email**: contato@rodoan.com.br
 
 ## 📄 Licença

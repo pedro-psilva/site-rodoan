@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste CSP - Rodoan</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .success { color: green; }
+        .error { color: red; }
+        .warning { color: orange; }
+    </style>
+</head>
+<body>
+    <h1>Teste de Content Security Policy</h1>
+    
+    <h2>Status dos Headers de Segurança:</h2>
+    <div id="csp-status">Verificando...</div>
+    
+    <h2>Teste de Script Inline:</h2>
+    <div id="inline-test">Este texto deve ser alterado por JavaScript se o CSP permitir</div>
+    
+    <h2>Teste de Conexão Externa:</h2>
+    <div id="external-test">Testando conexões...</div>
+    
+    <script>
+        // Teste de script inline
+        try {
+            document.getElementById('inline-test').innerHTML = '✅ Script inline executado com sucesso!';
+        } catch (e) {
+            document.getElementById('inline-test').innerHTML = '❌ Script inline bloqueado pelo CSP';
+        }
+        
+        // Teste de conexão externa
+        fetch('https://httpbin.org/get')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('external-test').innerHTML = '✅ Conexão externa permitida';
+            })
+            .catch(error => {
+                document.getElementById('external-test').innerHTML = '❌ Conexão externa bloqueada pelo CSP';
+            });
+            
+        // Verificar se o CSP está ativo
+        if (document.querySelector('meta[http-equiv="Content-Security-Policy"]')) {
+            document.getElementById('csp-status').innerHTML = 
+                '<span class="warning">⚠️ CSP configurado via meta tag (não recomendado)</span>';
+        } else {
+            document.getElementById('csp-status').innerHTML = 
+                '<span class="success">✅ CSP configurado via headers HTTP (recomendado)</span>';
+        }
+    </script>
+</body>
+</html>

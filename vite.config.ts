@@ -8,6 +8,12 @@ export default defineConfig({
   // Base URL para GitHub Pages
   base: '/',
   
+  // Configurações de CSP para desenvolvimento
+  define: {
+    __APP_VERSION__: '"1.0.0"',
+    __BUILD_TIME__: JSON.stringify(new Date().toISOString()),
+  },
+  
   // Configurações de performance
   optimizeDeps: {
     include: ['react', 'react-dom'],
@@ -76,6 +82,7 @@ export default defineConfig({
       'X-Frame-Options': 'DENY',
       'X-Content-Type-Options': 'nosniff',
       'Referrer-Policy': 'strict-origin-when-cross-origin',
+      'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline' 'strict-dynamic'; script-src-elem 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://wa.me https://www.instagram.com https://linkedin.com; connect-src 'self' https://wa.me https://www.instagram.com https://linkedin.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
     },
   },
 
@@ -90,9 +97,5 @@ export default defineConfig({
   // Assets handling
   assetsInclude: ['**/*.jpg', '**/*.jpeg', '**/*.png', '**/*.svg', '**/*.gif', '**/*.webp'],
 
-  // Define global constants
-  define: {
-    __APP_VERSION__: '"1.0.0"',
-    __BUILD_TIME__: JSON.stringify(new Date().toISOString()),
-  },
+
 });
